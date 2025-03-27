@@ -1,0 +1,67 @@
+{% extends 'main.html' %}
+{% block content %}
+{% load static %}
+<div class="container h-120">
+    <div class="row">
+        <div class="box">
+            <h4 class="text text-center text-primary">GESTION DES SORTIES</h4>
+        </div>
+    </div>
+</div>
+<div class="container h-120">
+    <div class="row">
+        <div class="col col-md-3">
+            <div class="box">
+                <div class="card card-body">
+                    <h5 class="text text-center text-primary">Fonctionnalités</h5>
+                    <hr>
+                    <a class="btn btn-outline-primary btn-sm btn-block" href="{% url 'addVente' %}">Ajouter Une sortie</a>
+                    <a class="btn btn-outline-primary btn-sm btn-block" href="{% url 'listVente' %}">Liste des sorties</a>
+                </div>
+            </div>
+        </div>
+        <div class="col col-md-9">
+            <div class="card card-body">
+                <div class="table-container">
+                        <form method="get">
+                            {% csrf_token %}
+                            <button class="btn btn-primary" type="submit">Chercher Une Sortie</button>
+                        {{myVenteFilter.form}}
+                        </form><hr>
+                    {% comment %}<div class="card-header bg-transparent">
+                        <div class="row align-items-center">{% endcomment %}
+                            <div class="table-responsive">
+                                <table class="table align-items-center table-flush">
+                                    <thead class="thead-success">
+                                        <tr bgcolor="blue">
+                                        <th scope="col" class="sort text-white" data-sort="datecreated">Date</th>
+                                        <th scope="col" class="sort text-white" data-sort="ref_achat">Code</th>
+                                        <th scope="col" class="sort text-white" data-sort="provider">Service</th>
+                                        <th scope="col" class="sort text-white" data-sort="product">Produit</th>
+                                        <th scope="col" class="sort text-white" data-sort="quantite">Quantité</th>
+                                        <th scope="col" class="sort text-white" data-sort="detaill">Détail</th>
+                                    </tr>
+                                    </thead>
+                                    <tbody class="list">
+                                    {% for vente in ventes %}
+                                    <tr>
+                                        <td>{{vente.date_creation}}</td>
+                                        <td>{{vente.ref_vente}}</td>
+                                        <td>{{vente.contact}}</td>.
+                                        <td>{{vente.produit}}</td>
+                                        <td>{{vente.quantite}}</td>
+                                        <th><a class="btn btn-sm btn-success" href="{% url 'detailVente' vente.id %}">Détail</a></th>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                                </table>
+                            </div>
+                            <!-- Card footer -->
+                        </div>
+                    {% comment %}</div>
+                </div>{% endcomment %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

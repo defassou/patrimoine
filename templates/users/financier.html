@@ -1,0 +1,62 @@
+{% extends 'main.html' %}
+{% block content %}
+{% load static %}
+<div class="container h-120">
+    <div class="row">
+		<div class="box">
+			<h4 class="text text-center text-primary">Bienvenue à la Direction des Contrôles et Finances</h4>
+		</div>
+	</div>
+</div>
+<div class="container h-120">
+    <div class="row">
+		<div class="box">
+			<li class="text-center">
+				<a class="btn btn-outline-info  btn-sm" href="{% url 'creer_demande' %}">Exprimer un besoin</a>
+				<a class="btn btn-sm btn-outline-primary" href="{% url 'repondant' %}">Boîte de réception</a>
+				<a class="btn btn-sm btn-outline-primary" href="{% url 'listProvider' %}">Fournisseurs</a>
+				<a class="btn btn-sm btn-outline-primary" href="{% url 'listProduct' %}">Produits</a>
+				<a class="btn btn-sm btn-outline-primary" href="{% url 'listAchat' %}">Entrées</a>
+				<a class="btn btn-sm btn-outline-primary" href="{% url 'listVente' %}">Sorties</a>
+				<a class="btn btn-sm btn-outline-primary" href="{% url 'listStock' %}">Stocks</a>
+			</li>
+		</div>
+	</div>
+</div>
+<div class="container h-120">
+    <div class="row">
+		<div class="col col-md-12">
+			<div class="card card-body">
+				<form method="get">
+					{% csrf_token %}
+					<button class="btn btn-primary" type="submit">Chercher Une Demande</button>
+					{{myDemandeFilter.form}}
+				</form><hr>
+				<div class="table-responsive">
+				<table class="table align-items-center table-flush">
+					<thead class="thead-warning">
+					<tr bgcolor="blue">
+						<th scope="col" class="sort text-white" data-sort="created">Création</th>
+						<th scope="col" class="sort text-white" data-sort="expediteur">Expéditeur</th>
+						<th scope="col" class="sort text-white" data-sort="document">Télécharger</th>
+						<th scope="col" class="sort text-white" data-sort="detail">Répondre</th>
+					</tr>
+					</thead>
+					<tbody class="list">
+					{% for demande in demandes %}
+					<tr>
+						<td>{{demande.date_creation}}</td>
+						<td>{{demande.expediteur}}</td>
+						<td><a class="btn btn-sm btn-primary" href="{{ demande.fichier }}" download>Document</a></td>
+						<td><a class="btn btn-success" href="{% url 'demande_detail' demande.id%}">Message</a></td>
+					</tr>
+					{% endfor %}
+					</tbody>
+				</table>
+				<!-- Card footer -->
+			</div>
+			</div>
+		</div>
+	</div>
+</div>
+{% endblock %}

@@ -1,0 +1,69 @@
+{% extends 'main.html' %}
+{% block content %}
+{% load static %}
+<div class="container h-120">
+    <div class="row">
+		<div class="box">
+			<h4 class="text text-center text-primary">GESTION DES DIRECTIONS ET COMMISSIONS</h4>
+		</div>
+	</div>
+</div>
+<div class="container h-120">
+    <div class="row">
+		<div class="col-md">
+			<div class="card card-body">
+				<h5 class="text text-center text-primary">Fonctionnalités:</h5>
+				<hr>
+				<a class="btn btn-outline-info  btn-sm btn-block" href="{% url 'updateDirection' direction.id %}">Modifier Direction</a>
+				<a class="btn btn-outline-danger  btn-sm btn-block" href="{% url 'deleteDirection' direction.id %}">Supprimer Direction</a>
+			</div>
+		</div>
+		<div class="col-md">
+			<div class="card card-body">
+				<h5 class="text text-center text-primary">Nom</h5>
+				<hr>
+				<p>Nom: {{direction.user.service}} </p>
+
+			</div>
+		</div>
+		<div class="col-md">
+			<div class="card card-body">
+				<h5 class="text text-center text-primary">Total des livraisons</h5>
+				<hr>
+				<h2 style="text-align: center;padding: 10px">{{total_vente}}</h2>
+			</div>
+		</div>
+	</div>
+	</div>
+	<div class="container h-120">
+		<div class="row">
+			<h5 class="text text-center text-primary">Liste des matériels livrés à ce service</h5>
+			<div class="col-md">
+				<div class="card card-body">
+					<form method="get">
+							{% csrf_token %}
+						<button class="btn btn-primary" type="submit">Chercher Sortie</button>
+						{{myVenteFilter.form}}
+					</form><hr>
+					<table class="table table-sm">
+						<tr bgcolor="blue">
+							<th scope="col" class="sort text-white" data-sort="datel">Date de livraison</th>
+							<th scope="col" class="sort text-white" data-sort="codel">Code de livraison</th>
+							<th scope="col" class="sort text-white" data-sort="nprod">Nom du produit</th>
+							<th scope="col" class="sort text-white" data-sort="qliv">Quantité livrée</th>
+						</tr>
+						{% for vente in vente %}
+						<tr>
+							<td>{{vente.date_creation}}</td>
+							<td>{{vente.ref_vente}}</td>
+							<td>{{vente.produit}}</td>
+							<td>{{vente.quantite}}</td>
+						</tr>
+						{% endfor %}
+					</table>
+				</div>
+			</div>
+		</div>
+	</div>
+
+{% endblock content%}

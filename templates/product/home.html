@@ -1,0 +1,60 @@
+{% extends 'main.html' %}
+{% block content %}
+{% load static %}
+<div class="container h-120">
+    <div class="row">
+		<div class="box">
+			<h4 class="text text-center text-primary">Bienvenue sur la page des nos Produits: {{request.user}}</h4>
+		</div>
+	</div>
+</div>
+<div class="container h-120">
+    <div class="row">
+		<div class="box">
+			<h4 class="text text-center text-primary">Gestion des produits</h4>
+		</div>
+	</div>
+</div>
+<div class="container h-120">
+    <div class="row">
+		<div class="col col-md-9">
+            <h5 class="text text-center"> Situation actuelle de notre stock </h5>
+			<div class="card card-body">
+                <div class="table-responsive">
+					<table class="table align-items-center table-flush">
+						<thead class="thead-warning">
+							<tr bgcolor="green">
+								<th scope="col" class="sort text-white" data-sort="datec">Date</th>
+                                <th scope="col" class="sort text-white" data-sort="product">Produit</th>
+								<th scope="col" class="sort text-white text-left" data-sort="quantity">Quantité</th>
+                                {% comment %}<th scope="col" class="sort text-white text-left" data-sort="detaill">Détail</th>{% endcomment %}
+							</tr>
+						</thead>
+						<tbody class="list">
+							{% for stock in stocks %}
+							<tr>
+                                <td>{{stock.date_creation}}</td>
+								<td>{{ stock.produit.nom }}</td>
+								<td>{{ stock.get_quantity }}</td>
+								{% comment %}<th><a class="btn btn-primary" href="">Détail</a></th>{% endcomment %}
+							</tr>
+							{% endfor %}
+						</tbody>
+					</table>
+				</div>
+            </div>
+		</div>
+		<div class="col-md-3">
+            <div class="box">
+                <h5 class="text text-center">Fonctionnalités:</h5>
+                <hr>
+			    <a class="btn btn-outline-success  btn-sm btn-block" href="{% url 'provider' %}">Fournisseurs</a>
+			    <a class="btn btn-outline-success  btn-sm btn-block" href="{% url 'product' %}">Produits</a>
+				<a class="btn btn-outline-success  btn-sm btn-block" href="{% url 'direction' %}">Services</a>
+				<a class="btn btn-outline-success  btn-sm btn-block" href="{% url 'stock' %}">Stocks</a>
+				<a class="btn btn-outline-success  btn-sm btn-block" href="{% url 'demande' %}">Demandes</a>
+            </div>
+		</div>
+    </div>
+</div>
+{% endblock %}

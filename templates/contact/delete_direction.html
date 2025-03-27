@@ -1,0 +1,42 @@
+{% extends 'main.html' %}
+{% block content %}
+{% load static %}
+<div class="container h-120">
+    <div class="row">
+		<div class="box">
+			<h4 class="text text-center text-primary">GESTION DES DIRECTIONS ET COMMISSIONS</h4>
+		</div>
+	</div>
+</div>
+<div class="container h-120">
+    <div class="row">
+		<div class="box">
+			<h4 class="text text-center text-primary">FORMULAIRE DE SUPPRESSION D'UN SERVICE</h4>
+		</div>
+	</div>
+</div>
+<div class="container h-120">
+    <div class="row">
+        <div class="col-md-12">
+            <h2 class="text text-center text-danger">Voulez-vous supprimer cette Direction ou Commission?</h2>
+            <form action="{% url 'deleteDirection' direction.id %}" method="POST">
+                {%csrf_token%}
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="card card-body">
+                            <a class="btn btn-success" href="{% url 'detailDirection' direction.id%}"> NON </a>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card card-body">
+                            <input type="submit" name="envoyer" value="Oui" class="btn btn-danger"/>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+

@@ -1,0 +1,33 @@
+{% extends 'main.html' %}
+{% block content %}
+{% load static %}
+<div class="container h-120">
+    <div class="row">
+		<div class="box">
+			<h4 class="text text-center text-primary">GESTION DES EXPRESSIONS DE BESOINS</h4>
+		</div>
+	</div>
+</div>
+
+<div class="container h-120">
+    <div class="row">
+		<div class="col">
+			<div class="card card-body">
+				{% comment %}<a class="btn btn-success" href="{% url 'answer_demande' demande_id %}">Répondre à la demande </a>{% endcomment %}
+				<div class="box">
+					<p class="d-inline-block">Message envoyé le : {{reponse.date_creation}}</p>
+					<p><strong>Titre de la demande:</strong> {{ reponse.demande }}</p>
+					<p><strong>Destinataire:</strong> {{ reponse.destinataire }}</p>
+					<p><strong>Statut:</strong> {{ reponse.statut }}</p>
+					<p><strong>Observations:</strong> {{ reponse.observations }}</p>
+					{% if reponse.demande.fichier %}
+						<p><strong>Fichier joint:</strong> <a href="{{ reponse.demande.fichier.url }}" download>Télécharger</a></p>
+					{% endif %}
+				</div>
+			</div>
+			<a class="btn btn-success" href="">Retour à la liste des demandes </a>
+		</div>
+	</div>
+</div>
+
+{% endblock %}

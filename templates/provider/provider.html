@@ -1,0 +1,56 @@
+{% extends 'main.html' %}
+{% block content %}
+{% load static %}
+<div class="container h-120">
+    <div class="row">
+		<div class="box">
+			<h4 class="text text-center text-primary">GESTION DES FOURNISSEURS</h4>
+		</div>
+	</div>
+</div>
+<div class="container h-120">
+    <div class="row">
+		<div class="col-md-3">
+            <div class="box">
+                <h5 class="text text-center text-primary">Fonctionnalités:</h5>
+                <hr>
+			    <a class="btn btn-outline-primary  btn-sm btn-block" href="{% url 'addProvider' %}">Ajouter Un Fournisseur</a>
+			    <a class="btn btn-outline-primary  btn-sm btn-block" href="{% url 'listProvider' %}">Afficher Les Fournisseurs</a>
+				<a class="btn btn-outline-primary  btn-sm btn-block" href="">Retour</a>
+            </div>
+		</div>
+		<div class="col-md-9">
+			<div class="card card-body">
+				<form method="get">
+					{% csrf_token %}
+					<button class="btn btn-primary" type="submit">Chercher Un Fournisseur</button>
+					{{myFournisseurFilter.form}}
+				</form><hr>
+                <div class="table-responsive">
+					<table class="table align-items-center table-flush">
+						<thead class="thead-warning">
+							<tr bgcolor="blue">
+								<th scope="col" class="sort text-white" data-sort="nom">Nom</th>
+                                <th scope="col" class="sort text-white" data-sort="adresse">Adresse</th>
+								<th scope="col" class="sort text-white text-left" data-sort="Contact">Contact</th>
+                                <th scope="col" class="sort text-white text-left" data-sort="detaill">Détail</th>
+							</tr>
+						</thead>
+						<tbody class="list">
+							{% for provider in providers %}
+							<tr>
+                                <td>{{provider.nom}}</td>
+								<td>{{ provider.adresse }}</td>
+								<td>{{ provider.contact }}</td>
+								<th><a class="btn btn-sm btn-success" href="{% url 'detailProvider' provider.id %}">Détail</a></th>
+							</tr>
+							{% endfor %}
+						</tbody>
+					</table>
+				</div>
+            </div>
+		</div>
+	</div>
+</div>
+
+{% endblock %}

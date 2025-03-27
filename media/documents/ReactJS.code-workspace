@@ -1,0 +1,28 @@
+{
+	"folders": [
+		{
+			"path": "../PycharmProjects/Trombinoscoop/.git"
+		},
+		{
+			"path": "../PycharmProjects/Trombinoscoop/.idea"
+		},
+		{
+			"path": "../PycharmProjects/Trombinoscoop/client"
+		},
+		{
+			"path": "../PycharmProjects/Trombinoscoop/projet"
+		},
+		{
+			"path": "../PycharmProjects/Trombinoscoop/static"
+		},
+		{
+			"path": "../PycharmProjects/Trombinoscoop/templates"
+		},
+		{
+			"path": "../PycharmProjects/Trombinoscoop/venv"
+		}
+	],
+	"settings": {
+		"liveServer.settings.multiRootWorkspaceName": "venv"
+	}
+}

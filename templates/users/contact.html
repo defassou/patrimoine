@@ -1,0 +1,60 @@
+{% extends 'main.html' %}
+{% block content %}
+{% load static %}
+<div class="row">
+	<div class="box">
+		<div class="card card-body">
+			<h3 class="text text-center text-success">Bienvenue sur la page des diligences/Expressions de besoins: {{request.user}}</h3>
+		</div>
+	</div>
+	<hr>
+	<div class="col col-md-3">
+        <div class="box">
+			<div class="card card-body">
+				<h5 class="text text-center text-success">FONCTIONNALITES</h5>
+				<hr>
+				<a class="btn btn-outline-info  btn-sm btn-block" href="{% url 'creer_demande' %}">Exprimer un besoin</a>
+				<a class="btn btn-info" href="{% url 'attente_list' %}">En attente</a>
+				<a class="btn btn-warning" href="{% url 'encours_list' %}">Encours</a>
+				<a class="btn btn-success" href="{% url 'valide_list' %}">Validée</a>
+				<a class="btn btn-success" href="{% url 'cloture_list' %}">Clôturée</a>
+				<a class="btn btn-danger" href="{% url 'rejete_list' %}">Rejetée</a>
+			</div>
+		</div>
+    </div>
+    <div class="col col-md-9">
+        <h5 class="text text-center text-success">Historique de nos activités </h5><hr>
+		<div class="card card-body">
+			<div class="card-header bg-transparent">
+				<div class="row align-items-center">
+					<div class="table-responsive">
+						<table class="table align-items-center table-flush">
+							<thead class="thead-warning">
+							<tr bgcolor="blue">
+								<th scope="col" class="sort text-white" data-sort="id">Référence</th>
+								<th scope="col" class="sort text-white" data-sort="id">Référence</th>
+								<th scope="col" class="sort text-white" data-sort="Objet">Objet</th>
+								<th scope="col" class="sort text-white" data-sort="Destinataire">Destinataire</th>
+								<th scope="col" class="sort text-white" data-sort="completer">Détail</th>
+							</tr>
+							</thead>
+							<tbody class="list">
+							{% for projet in projets %}
+							<tr>
+								<td>{{projet.date_creation}}</td>
+								<td>{{projet.numero_reference}}</td>
+								<td>{{projet.objet}}</td>
+								<td>{{projet.destinataire}}</td>
+								<th><a class="btn btn-success btn-left" href="">Détail</a></th>
+							</tr>
+							{% endfor %}
+							</tbody>
+						</table>
+					</div>
+					<!-- Card footer -->
+				</div>
+			</div>
+		</div><hr>
+	</div>
+</div>
+{% endblock %}

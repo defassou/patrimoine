@@ -1,0 +1,32 @@
+{% extends 'main.html' %}
+{% block content %}
+<div class="container h-120">
+    <div class="row">
+		<div class="box">
+			<h4 class="text text-center text-primary">GESTION DES SORTIES</h4>
+		</div>
+	</div>
+</div>
+<div class="container h-120">
+    <div class="row">
+		<div class="box">
+			<h4 class="text text-center text-primary">ENREGISTREMENT D'UNE LIVRAISON OU D'UNE SORTIE</h4>
+		</div>
+	</div>
+</div>
+<div class="container h-120">
+    <div class="row">
+		<div class="col-md-12">
+			<div class="card card-body">
+				<form method='POST' action=""  enctype="multipart/form-data" class="inlineForm">
+					{% csrf_token %}
+					<ul class="text text-center">{{form.as_p}}</ul>
+					<input class="btn btn-success"  type="submit" name="envoyer" value="Valider"/>
+				</form>
+			</div><hr>
+		</div>
+	</div>
+</div>
+
+{% endblock %}
+

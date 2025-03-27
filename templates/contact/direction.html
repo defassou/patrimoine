@@ -1,0 +1,59 @@
+{% extends 'main.html' %}
+{% block content %}
+{% load static %}
+<div class="container h-120">
+    <div class="row">
+		<div class="box">
+			<h4 class="text text-center text-primary">GESTION DES DIRECTIONS ET COMMISSIONS</h4>
+		</div>
+	</div>
+</div>
+<div class="container h-120">
+    <div class="row">
+		<div class="col col-md-3">
+            <div class="box">
+			    <a class="btn btn-outline-primary btn-sm btn-block" href="{% url 'addDirection' %}">Ajouter un service</a>
+			    <a class="btn btn-outline-primary btn-sm btn-block" href="{% url 'listDirection' %}">Afficher les services</a>
+				<a class="btn btn-outline-primary btn-sm btn-block" href="{% url 'creer_demande' %}">Exprimer un besoin</a>
+				{% comment %}<a class="btn btn-outline-primary btn-sm btn-block" href="{% url 'attente_list' %}">En attente</a>
+				<a class="btn btn-outline-primary btn-sm btn-block" href="{% url 'encours_list' %}">Encours</a>
+				<a class="btn btn-outline-primary btn-sm btn-block" href="{% url 'valide_list' %}">Validée</a>
+				<a class="btn btn-outline-primary btn-sm btn-block" href="{% url 'cloture_list' %}">Clôturée</a>
+				<a class="btn btn-outline-primary btn-sm btn-block" href="{% url 'rejete_list' %}">Rejetée</a>{% endcomment %}
+				<a class="btn btn-outline-primary btn-sm btn-block" href="">Retour</a>
+            </div>
+		</div>
+		<div class="col col-md-9">
+			<div class="card card-body">
+				<form method="get">
+					{% csrf_token %}
+					<button class="btn btn-primary" type="submit">Chercher Un Service</button>
+					{{myContactFilter.form}}
+				</form>
+                <div class="table-container">
+					<table class="table align-items-center table-flush">
+						<thead class="thead-warning">
+							<tr bgcolor="blue">
+								<th scope="col" class="sort text-white" data-sort="nom">ID</th>
+                                <th scope="col" class="sort text-white" data-sort="adresse">NOM DU SERVICE</th>
+								<th scope="col" class="sort text-white text-left" data-sort="Contact">ACTIVITE</th>
+                                <th scope="col" class="sort text-white text-left" data-sort="detaill">Détail</th>
+							</tr>
+						</thead>
+						<tbody class="list">
+							{% for direction in directions %}
+							<tr>
+                                <td>{{ direction.id }}</td>
+								<td>{{ direction.user.service }}</td>
+								<td>{{ direction.actif }}</td>
+								<th><a class="btn btn-sm btn-success" href="{% url 'detailDirection' direction.id %}">Détail</a></th>
+							</tr>
+							{% endfor %}
+						</tbody>
+					</table>
+				</div>
+            </div>
+		</div>
+    </div>
+</div>
+{% endblock %}

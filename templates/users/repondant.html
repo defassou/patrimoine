@@ -1,0 +1,49 @@
+{% extends 'main.html' %}
+{% block content %}
+{% load static %}
+<div class="container h-120">
+    <div class="row">
+		<div class="box">
+			<h6 class="text text-center text-primary">BOITE DE RECEPTION DES EXPRESSIONS DE BESOINS</h6>
+		</div>
+	</div>
+</div>
+<div class="container h-120">
+    <div class="row">
+		<div class="col col-md-12">
+			<div class="card card-body">
+				<form method="get">
+					{% csrf_token %}
+					<button class="btn btn-primary" type="submit">Chercher Une Réponse</button>
+					{{myReponseFilter.form}}
+				</form><hr>
+				<div class="table-responsive">
+					<table class="table align-items-center table-flush">
+						<thead class="thead-warning">
+						<tr bgcolor="blue">
+							<th scope="col" class="sort text-white" data-sort="created">Création</th>
+							<th scope="col" class="sort text-white" data-sort="reference">Demande</th>
+							<th scope="col" class="sort text-white" data-sort="destinataire">Destinataire</th>
+							<th scope="col" class="sort text-white" data-sort="document">Statut</th>
+							<th scope="col" class="sort text-white" data-sort="document">Détail</th>
+						</tr>
+						</thead>
+						<tbody class="list">
+						{% for reponse in reponses %}
+						<tr>
+							<td>{{reponse.date_creation}}</td>
+							<td>{{reponse.demande}}</td>
+							<td>{{reponse.destinataire}}</td>
+							<td>{{reponse.statut}}</td>
+							<th><a class="btn btn-sm btn-success" href="{% url 'detail_reponse' reponse.id %}">Détail</a></th>
+						</tr>
+						{% endfor %}
+						</tbody>
+					</table>
+				<!-- Card footer -->
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+{% endblock %}

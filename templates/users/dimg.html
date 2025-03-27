@@ -1,0 +1,78 @@
+{% extends 'main.html' %}
+{% block content %}
+{% load static %}
+<div class="container h-120">
+    <div class="row">
+		<div class="box">
+			<h4 class="text text-center text-primary">Bienvenue à la Direction DIMG: {{request.user}}</h4>
+		</div>
+	</div>
+</div>
+<div class="container h-120">
+    <div class="row">
+		<ul class="text text-center">
+			<a class="btn btn-outline-primary" href="{% url 'listAchat' %}">Gestion des achats</a>
+			<a class="btn btn-outline-primary" href="{% url 'listVente' %}">Gestion des sorties</a>
+			<a class="btn btn-outline-primary" href="{% url 'listStock' %}">Gestion stock</a>
+			<a class="btn btn-outline-primary" href="{% url 'demande_list' %}">Demandes</a>
+		</ul>
+	</div>
+</div>
+{% comment %}<div class="container h-120">
+    <div class="row">
+		<div class="box">
+			<h5 class="text text-center text-primary">Situation actuelle de notre stock de matériels</h5>
+		</div>
+	</div>
+</div>{% endcomment %}
+<div class="container h-120">
+    <div class="row">
+		<div class="col col-md-3">
+			<div class="box">
+				<div class="card card-body">
+					<h6 class="text text-center text-primary">Nos acteurs:</h6><hr>
+					<a class="btn btn-outline-primary btn-sm btn-block" href="{% url 'dashboard' %}">Dashboard</a>
+					<a class="btn btn-outline-primary btn-sm btn-block" href="{% url 'provider' %}">Fournisseur</a>
+					<a class="btn btn-outline-primary btn-sm btn-block" href="{% url 'direction' %}">Département</a>
+					<a class="btn btn-outline-primary btn-sm btn-block" href="{% url 'product' %}">Produit</a>
+				</div>
+			</div>
+			{% comment %}<div class="box">
+				<div class="card card-body">
+					<h6 class="text text-center text-primary">Nos opérations:</h6><hr>
+					<a class="btn btn-outline-primary  btn-sm btn-block" href="{% url 'listAchat' %}">Entrées</a>
+					<a class="btn btn-outline-primary  btn-sm btn-block" href="{% url 'listVente' %}">Sorties</a>
+					<a class="btn btn-outline-primary  btn-sm btn-block" href="{% url 'listStock' %}">Stocks</a>
+					<a class="btn btn-outline-primary  btn-sm btn-block" href="{% url 'demande_list' %}">Demandes</a>
+				</div>
+			</div>
+			<hr>{% endcomment %}
+		</div>
+		<br>
+		<div class="col col-md-8">
+			<h5 class="text text-center text-primary">Situation actuelle de notre stock de matériels</h5>
+			<div class="container">
+
+				<table class="table align-items-center table-flush">
+					<thead class="thead-success">
+					<tr bgcolor="blue">
+						<th scope="col" class="sort text-white" data-sort="datecreated">Date de transaction</th>
+						<th scope="col" class="sort text-white" data-sort="nom">Nom du produit</th>
+						<th scope="col" class="sort text-white" data-sort="quantite">quantité actuelle</th>
+					</tr>
+					</thead>
+					<tbody class="list">
+					{% for stock in stocks %}
+					<tr>
+						<td>{{stock.date_creation}}</td>
+						<td>{{ stock.produit.nom }}</td>
+						<td>{{ stock.quantite }}</td>
+					</tr>
+					{% endfor %}
+					</tbody>
+				</table>
+			</div>
+		</div>
+	</div>
+</div>
+{% endblock %}

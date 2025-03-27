@@ -1,0 +1,58 @@
+{% extends 'main.html' %}
+{% block content %}
+{% load static %}
+<div class="container">
+	<div class="row">
+		<div class="box">
+			<div class="card card-body">
+				<h3 class="text text-center text-success">Bienvenue sur la page des diligences/Expressions de besoins: {{request.user}}</h3>
+			</div><hr>
+			<div class="card card-body">
+				<h3 class="text text-center" bgColor="yellow"> Gestion des expressions de besoins </h3>
+			</div>
+		</div><hr>
+		<div class="col-md-3">
+			<div class="box">
+				<div class="card card-body">
+					<h3 class="text text-center"> STATUT DE LA DEMANDE </h3>
+					<hr>
+					<a class="btn btn-danger" href="{% url 'attente_list' %}">EN ATTENTE</a>
+					<a class="btn btn-warning" href="{% url 'valide_list' %}">VALIDEE</a>
+					<a class="btn btn-success" href="{% url 'rejete_list' %}">REJETEE</a>
+					<a class="btn btn-success" href="{% url 'encours_list' %}">EN COURS</a>
+					<a class="btn btn-success" href="{% url 'cloture_list' %}">CLOTUREE</a>
+				</div>
+			</div>
+		</div>
+		<div class="col-sm-9">
+			<h3 class="text text-center"> NOUVELLES DEMANDES </h3>
+			<hr>
+			<div class="card-header bg-transparent">
+				<table class="table align-items-center table-flush">
+					<thead class="thead-warning">
+					<tr bgcolor="primary">
+						<th scope="col" class="sort text-white" data-sort="created">Création</th>
+						<th scope="col" class="sort text-white" data-sort="Demandeur">Utilisateur</th>
+						<th scope="col" class="sort text-white" data-sort="title">Titre</th>
+						<th scope="col" class="sort text-white" data-sort="Statut">Statut</th>
+						<th scope="col" class="sort text-white" data-sort="detail">Détail</th>
+					</tr>
+					</thead>
+					<tbody class="list">
+					{% for demande in demandes %}
+					<tr>
+						<td>{{demande.date_creation}}</td>
+						<td>{{demande.utilisateur}}</td>
+						<td>{{demande.titre}}</td>
+						<td>{{demande.statut}}</td>
+						<td><a class="btn btn-success" href="{%  url 'demande_detail' demande.id %}">Détail</a></td>
+					</tr>
+					{% endfor %}
+					</tbody>
+				</table>
+				<!-- Card footer -->
+			</div>
+		</div>
+	</div>
+</div>
+{% endblock %}

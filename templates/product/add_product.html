@@ -1,0 +1,31 @@
+{% extends 'main.html' %}
+{% block content %}
+{% load static %}
+<div class="container h-120">
+    <div class="row">
+		<div class="box">
+			<h4 class="text text-center text-primary">GESTION DES PRODUITS</h4>
+		</div>
+	</div>
+</div>
+<div class="container h-120">
+    <div class="row">
+		<div class="box">
+			<h4 class="text text-center text-primary">FORMULAIRE D'ENREGISTREMENT D'UN PRODUIT</h4>
+		</div>
+	</div>
+</div>
+<div class="container h-120">
+    <div class="row">
+		<div class="col-md-12">
+			<div class="card card-body">
+				<form method='POST' action="" enctype="multipart/form-data" class="inlineForm">
+					{% csrf_token %}
+					<ul class="text text-center">{{form.as_p}}</ul>
+					<input class="btn btn-success btn-center"  type="submit" name="envoyer" value="Ajouter"/>
+				</form>
+			</div>
+		</div>
+	</div>
+</div>
+{% endblock content %}

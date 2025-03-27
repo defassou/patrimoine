@@ -1,0 +1,68 @@
+{% extends 'main.html' %}
+{% block content %}
+{% load static %}
+<div class="container">
+    <div class="row">
+        <div class="box">
+			<div class="box">
+                <h4 class="text text-center text-primary">Bienvenue à la Direction DIMG: {{request.user}}</h4>
+            </div>
+		</div>
+    </div>
+</div>
+<div class="container">
+    <div class="row">
+            <div class="col-md-4">
+
+            <h6 class="text text-center text-primary"> ACTEURS </h6><hr>
+			<div class="card card-body">
+                <p style="text-align: center;padding: 10px">Nombre de Fournisseurs:
+                    <a class="btn btn-outline-danger  btn-sm btn-block" href="{% url 'listProvider' %}">{{total_provider}}</a>
+                </p>
+                <p style="text-align: center;padding: 10px">Nombre de Produits:
+                    <a class="btn btn-outline-warning  btn-sm btn-block" href="{% url 'listProduct' %}">{{total_product}}</a>
+                </p>
+                <p style="text-align: center;padding: 10px">Nombre de Départements:
+                    <a class="btn btn-outline-success  btn-sm btn-block" href="{% url 'listDirection' %}">{{total_contact}}</a>
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <h6  class="text text-center text-primary"> OPERATIONS </h6><hr>
+			<div class="card card-body">
+                <p style="text-align: center;padding: 10px">Nombre des achats ou entrées:
+                    <a class="btn btn-outline-danger  btn-sm btn-block" href="{% url 'listAchat' %}">{{total_achat}}</a>
+                </p>
+                <p style="text-align: center;padding: 10px">Nombre des livraisons ou sorties:
+                    <a class="btn btn-outline-warning  btn-sm btn-block" href="{% url 'listVente' %}">{{total_vente}}</a>
+                </p>
+                <p style="text-align: center;padding: 10px">Nombre des stocks:
+                    <a class="btn btn-outline-success  btn-sm btn-block" href="{% url 'listStock' %}">{{total_stock}}</a>
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <h6 class="text text-center text-primary"> DEMANDES OU DILIGENCES </h6><hr>
+			<div class="card card-body">
+                {% comment %}<p style="text-align: center;padding: 10px">Nombre de Demandes clôturées:
+                    <a class="btn btn-outline-danger  btn-sm btn-block" href="{% url 'cloture_list' %}">{{total_cloture}}</a>
+                </p>{% endcomment %}
+                <p style="text-align: center;padding: 10px">Nombre de Demandes validées:
+                    <a class="btn btn-outline-danger  btn-sm btn-block" href="{% url 'valide_list' %}">{{total_valide}}</a>
+                </p>
+                {% comment %}<p style="text-align: center;padding: 10px">Nombre de Demandes encours:
+                    <a class="btn btn-outline-warning  btn-sm btn-block" href="{% url 'encours_list' %}">{{total_encour}}</a>
+                </p>{% endcomment %}
+                <p style="text-align: center;padding: 10px">Nombre de Demandes en attente:
+                    <a class="btn btn-outline-warning  btn-sm btn-block" href="{% url 'attente_list' %}">{{total_attente}}</a>
+                </p>
+                <p style="text-align: center;padding: 10px">Nombre de Demandes réjetées:
+                    <a class="btn btn-outline-success  btn-sm btn-block" href="{% url 'rejete_list' %}">{{total_rejet}}</a>
+                </p>
+            </div>
+        </div>
+</div>
+</div>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends 'main.html' %}
+{% block content %}
+<div class="container h-120">
+    <div class="row">
+		<div class="box">
+			<h4 class="text text-center text-primary">GESTION DES PRODUITS</h4>
+		</div>
+	</div>
+</div>
+<div class="container h-120">
+    <div class="row">
+		<div class="box">
+			<h4 class="text text-center text-primary">La liste de tous nos produits</h4>
+		</div>
+	</div>
+</div>
+<div class="container h-120">
+    <div class="row">
+    {% for product in products %}
+    <div class="col-md-3">
+        <div class="card" style="width: 18rem;">
+            {% if product.picture %}
+            <img src="{{ product.picture.url }} " width="250" class="card-img-top" alt="{{ product.name}}"></img>
+            {% else %}
+            <h3> Pas image</h3>
+            {% endif %}
+            <div class="card body">
+                <h5 class="card-title card-center">{{ product.name }}</h5>
+                <p class="card-text">{{ product.prix_achat }} GNF</p>
+                <a href="{% url 'detailProduct' product.id %}" class="btn btn-primary">Détail</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

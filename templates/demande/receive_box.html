@@ -1,0 +1,62 @@
+{% extends 'main.html' %}
+{% block content %}
+{% load static %}
+<div class="row">
+	<div class="box">
+		<div class="box">
+			<div class="card card-body">
+				<h3 class="text text-center text-success">Bienvenue sur la page des diligences/Expressions de besoins: {{request.user}}</h3>
+			</div><hr>
+			<div class="card card-body">
+				<h3 class="text text-center" bgColor="yellow"> Gestion des expressions de besoins </h3><hr>
+			</div>
+			<div class="card card-body">
+				<h4 class="text text-center">Ma boîte de réception des demandes</h4><hr>
+			</div>
+		</div>
+	</div>
+	<br>
+	<div class="col col-sm-3">
+		<div class="box">
+			<div class="card card-body">
+					<h3 class="text text-center"> STATUT DE LA DEMANDE </h3>
+					<hr>
+					<a class="btn btn-danger" href="{% url 'attente_list' %}">EN ATTENTE</a>
+					<a class="btn btn-warning" href="{% url 'valide_list' %}">VALIDEE</a>
+					<a class="btn btn-success" href="{% url 'rejete_list' %}">REJETEE</a>
+					<a class="btn btn-success" href="{% url 'encours_list' %}">EN COURS</a>
+					<a class="btn btn-success" href="{% url 'cloture_list' %}">CLOTUREE</a>
+			</div>
+		</div>
+	</div>
+	<div class="col">
+		<div class="table-responsive">
+			<table class="table align-items-center table-flush">
+				<thead class="thead-warning">
+					<tr bgcolor="green">
+						<th scope="col" class="sort text-white" data-sort="date_reception">Date d'envoi</th>
+						<th scope="col" class="sort text-white" data-sort="destinataire">Référence</th>
+						<th scope="col" class="sort text-white" data-sort="destinataire">Expéditeur</th>
+						<th scope="col" class="sort text-white" data-sort="destinataire">Destinataire</th>
+						<th scope="col" class="sort text-white" data-sort="destinataire">Télécharger</th>
+						<th scope="col" class="sort text-white" data-sort="modifier">Repondre</th>
+					</tr>
+				</thead>
+				<tbody class="list">
+					{% for demande in demandes %}
+					<tr>
+						<td>{{ demande.date_reception }}</td>
+						<td>{{ demande.code_demande }}</td>
+						<td>{{ demande.expediteur }}</td>
+						<td>{{ demande.destinataire }}</td>
+						<td><a class="btn btn-sm btn-primary" href="{{ demande.fichier }}" download>Document</a></td>
+						<th><a class="btn btn-sm btn-success" href="{% url 'demande_detail' demande.id %}">Message</a></th>
+					</tr>
+					{% endfor %}
+				</tbody>
+			</table>
+		</div>
+		<hr>
+	</div>
+</div>
+{% endblock %}

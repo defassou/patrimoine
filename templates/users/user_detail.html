@@ -1,0 +1,96 @@
+{% extends 'main.html' %}
+{% block content %}
+{% load static %}
+<div class="row">
+    <br>
+    <div class="card card-body">
+        <h5 class="text text-center">Profil de : {{user.first_name}}   {{user.last_name}}</h5>
+    </div>
+    <hr>
+    <div class="col col-md">
+        <div class="card card-body">
+            <div class="box">
+                <p>Boîte de réception :   {{user.last_name}} </p>
+                <p>Brouillon :   {{user.username}} </p>
+                <p>Envoyé:  {{user.email}} </p>
+                <p>Encours:  {{user.telephone}} </p>
+            </div>
+        </div>
+    </div>
+    <div class="col col-md">
+        <div class="card card-body">
+            <div class="box">
+                <p>Nom :   {{user.last_name}} </p>
+                <p>Nom d'utilisateur :   {{user.username}} </p>
+                <p>Email:  {{user.email}} </p>
+                <p>Téléphone:  {{user.telephone}} </p>
+            </div>
+        </div>
+    </div>
+    <div class="col col-md">
+        <div class="card card-view">
+            <p><img src="{{fichier.url}}" height="200" width="200" class="d-inline-block align-center"/></p>
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-12">
+        <h5 class="text text-center">Historique de nos activités </h5>
+        <hr>
+        <div class="card card-body">
+            <div class="card-header bg-transparent">
+                <div class="row align-items-center">
+                    <div class="card card-body">
+                    <!-- Dark table -->
+                        <div class="table-responsive">
+                            <table class="table align-items-center table-flush">
+                                <thead class="thead">
+                                <tr bgcolor="orange">
+                                    <th scope="col" class="sort text-white" data-sort="Date">Date</th>
+                                    <th scope="col" class="sort text-white" data-sort="ref">Référence</th>
+                                    <th scope="col" class="sort text-white" data-sort="Titre">Objet</th>
+                                    <th scope="col" class="sort text-white" data-sort="sponsor">Initiateur</th>
+                                    <th scope="col" class="sort text-white" data-sort="detail">Détail</th>
+                                </tr>
+                                </thead>
+                                <tbody class="list">
+                                {% for activite in activite %}
+                                <tr>
+                                    <td scope="row">
+                                        <div class="media align-items-center">
+                                            <div class="media-body">
+                                                <span class="name mb-0 text-sm">{{ activite.date_creation}}</span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td scope="row">
+                                        <div class="media align-items-center">
+                                            <div class="media-body">
+                                                <span class="name mb-0 text-sm">{{ activite.numero_reference}}</span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="badge badge-dot mr-4">
+                                            <span class="status">{{activite.objet}}</span>
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <span class="completion mr-2">{{activite.initiateur}}</span>
+                                        </div>
+                                    </td>
+                                    <th><a class="btn btn-info" href="{% url 'work_detail' activite.id %}">Lire</a></th>
+                                </tr>
+                                {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                        <hr>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,71 @@
+{% extends 'main.html' %}
+{% block content %}
+{% load static %}
+<div class="container h-120">
+    <div class="row">
+		<div class="box">
+			<h4 class="text text-center text-primary">GESTION DES FOURNISSEURS</h4>
+		</div>
+	</div>
+</div>
+<div class="container h-120">
+    <div class="row">
+		<div class="col-md">
+			<div class="card card-body">
+				<h3 class="text text-center text-primary">Fonctionnalité:</h3>
+				<hr>
+				<a class="btn btn-outline-success  btn-sm btn-block" href="{% url 'updateProvider' provider.id %}">Modifier Fournisseur</a>
+				<a class="btn btn-outline-danger  btn-sm btn-block" href="{% url 'deleteProvider' provider.id %}">Supprimer Fournisseur</a>
+			</div>
+		</div>
+		<div class="col-md">
+			<div class="card card-body">
+				<h3 class="text text-center text-primary">Fournisseur</h3>
+				<hr>
+				<p>Type: {{provider.type_fournisseur}} </p>
+				<p>Nom: {{provider.nom}} </p>
+				<p>Téléphone: {{provider.contact}}</p>
+				<p>Adresse: {{provider.adresse}} </p>
+			</div>
+		</div>
+		<div class="col-md">
+			<div class="card card-body">
+				<h4 class="text text-center text-primary">Total des Achats</h4>
+				<hr>
+				<h2 style="text-align: center;padding: 10px">{{total_achat}}</h2>
+			</div>
+		</div>
+	</div>
+</div>
+<div class="container h-120">
+
+	<div class="row">
+		<div class="col-md">
+			<h4 class="text text-center text-primary">Liste des achats</h4>
+			<div class="card card-body">
+				<form method="get">
+						{% csrf_token %}
+					<button class="btn btn-primary" type="submit">Chercher Achat</button>
+					{{myAchatFilter.form}}
+				</form><hr>
+				<table class="table table-sm">
+					<tr bgcolor="blue">
+						<th scope="col" class="sort text-white" data-sort="Dates">Date</th>
+						<th scope="col" class="sort text-white" data-sort="noms">Référence</th>
+						<th scope="col" class="sort text-white" data-sort="Produit">Produit</th>
+						<th scope="col" class="sort text-white" data-sort="qualite">Quantité</th>
+					</tr>
+					{% for achat in achat %}
+					<tr>
+						<td>{{achat.date_creation}}</td>
+						<td>{{achat.ref_achat}}</td>
+						<td>{{achat.produit}}</td>
+						<td>{{achat.quantite}}</td>
+					</tr>
+					{% endfor %}
+				</table>
+			</div>
+		</div>
+	</div>
+</div>
+{% endblock content%}

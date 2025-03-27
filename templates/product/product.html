@@ -1,0 +1,81 @@
+{% extends 'main.html' %}
+{% block content %}
+{% load static %}
+<div class="container h-120">
+    <div class="row">
+		<div class="box">
+			<h4 class="text text-center text-primary">GESTION DES PRODUITS</h4>
+		</div>
+	</div>
+</div>
+<div class="container h-120">
+    <div class="row">
+		<ul class="text text-center">
+			<a class="btn btn-outline-primary" href="{% url 'addProduct' %}">Ajouter Un Produit</a>
+			<a class="btn btn-outline-primary" href="{% url 'listProduct' %}">Liste des Produits</a>
+			<a class="btn btn-outline-primary " href="{% url 'listStock' %}">Nos Stocks</a>
+			<a class="btn btn-outline-primary" href="{% url 'listAchat' %}">Nos achats ou entrées</a>
+			<a class="btn btn-outline-primary" href="{% url 'listVente' %}">Nos livraisons ou sorties</a>
+			<a class="btn btn-outline-primary" href="">Retour</a>
+		</ul>
+	</div>
+</div>
+<div class="container h-120">
+    <div class="row">
+		<div class="col-md-6">
+            <h5 class="text text-center text-primary"> Les 04 nouveaux achats </h5>
+			<div class="card card-body">
+                <div class="table-container">
+					<table class="table align-items-center table-flush">
+						<thead class="thead-warning">
+							<tr bgcolor="blue">
+								<th scope="col" class="sort text-white" data-sort="nom">Référence</th>
+								<th scope="col" class="sort text-white" data-sort="nom">Nom</th>
+                                <th scope="col" class="sort text-white" data-sort="adresse">Quantité</th>
+                                <th scope="col" class="sort text-white text-left" data-sort="detaill">Détail</th>
+							</tr>
+						</thead>
+						<tbody class="list">
+							{% for achat in achats %}
+							<tr>
+								<td>{{ achat.ref_achat }}</td>
+                                <td>{{ achat.produit }}</td>
+								<td>{{ achat.quantite }}</td>
+								<th><a class="btn btn-sm btn-success" href="{% url 'detailAchat' achat.id %}">Détail</a></th>
+							</tr>
+							{% endfor %}
+						</tbody>
+					</table>
+				</div>
+            </div>
+		</div>
+		<div class="col-md-6">
+            <h5 class="text text-center text-primary"> Les 04 nouvelles sorties </h5>
+			<div class="card card-body">
+                <div class="table-container">
+					<table class="table align-items-center table-flush">
+						<thead class="thead-warning">
+							<tr bgcolor="blue">
+								<th scope="col" class="sort text-white" data-sort="nom">Référence</th>
+								<th scope="col" class="sort text-white" data-sort="nom">Nom</th>
+                                <th scope="col" class="sort text-white" data-sort="adresse">Quantité</th>
+								<th scope="col" class="sort text-white text-left" data-sort="detaill">Détail</th>
+							</tr>
+						</thead>
+						<tbody class="list">
+							{% for vente in ventes %}
+							<tr>
+								<td>{{ vente.ref_vente }}</td>
+                                <td>{{ vente.produit }}</td>
+								<td>{{ vente.quantite }}</td>
+								<th><a class="btn btn-sm btn-success" href="{% url 'detailVente' vente.id %}">Détail</a></th>
+							</tr>
+							{% endfor %}
+						</tbody>
+					</table>
+				</div>
+            </div>
+		</div>
+    </div>
+</div>
+{% endblock %}

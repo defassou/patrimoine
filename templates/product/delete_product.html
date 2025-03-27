@@ -1,0 +1,42 @@
+{% extends 'main.html' %}
+{% block content %}
+{% load static %}
+<div class="container h-120">
+    <div class="row">
+		<div class="box">
+			<h4 class="text text-center text-primary">GESTION DES PRODUITS</h4>
+		</div>
+	</div>
+</div>
+<div class="container h-120">
+    <div class="row">
+		<div class="box">
+			<h4 class="text text-center text-primary">FORMULAIRE DE SUPPRESSION D'UN MATERIEL</h4>
+		</div>
+	</div>
+</div>
+<div class="container h-120">
+    <div class="row">
+        <div class="col-md-12">
+        <h3 class="text text-center ">Voulez-vous supprimer ce produit ?</h3>
+            <form action="{%url 'deleteProduct' product.id %}" method="POST">
+                {%csrf_token%}
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="card card-body">
+                            <a class="btn btn-warning" href="{% url 'detailProduct' product.id %}"> Annuler </a>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card card-body">
+                            <input type="submit" name="envoyer" value="Supprimer" class="btn btn-danger"/>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+

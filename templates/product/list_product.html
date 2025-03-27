@@ -1,0 +1,48 @@
+{% extends 'main.html' %}
+{% block content %}
+{% load static %}
+<div class="container h-120">
+    <div class="row">
+		<div class="box">
+			<h4 class="text text-center text-primary">GESTION DES PRODUITS</h4>
+		</div>
+	</div>
+</div>
+<div class="container h-120">
+    <div class="row">
+		<div class="col-md-12">
+            <div class="card card-body">
+				<form method="get">
+					{% csrf_token %}
+					<button class="btn btn-primary" type="submit">Chercher Un Produit</button>
+					{{myProduitFilter.form}}
+				</form><hr>
+                <div class="table-container">
+					<table class="table align-items-center table-flush">
+						<thead class="thead-warning">
+							<tr bgcolor="blue">
+								<th scope="col" class="sort text-white" data-sort="provider">Fournisseur</th>
+								<th scope="col" class="sort text-white" data-sort="nom">Nom du produit</th>
+								<th scope="col" class="sort text-white" data-sort="price">Prix d'achat</th>
+								<th scope="col" class="sort text-white" data-sort="available">Disponibilité</th>
+								<th scope="col" class="sort text-white" data-sort="detail">Détail</th>
+							</tr>
+						</thead>
+						<tbody class="list">
+							{% for product in products %}
+							<tr>
+								<td>{{product.fournisseurs}}</td>
+								<td>{{product.nom}}</td>
+								<td>{{product.prix_achat}} GNF</td>
+								<td>{{product.available}}</td>
+								<th><a class="btn btn-sm btn-success" href="{% url 'detailProduct' product.id %}">Détail</a></th>
+							</tr>
+							{% endfor %}
+						</tbody>
+					</table>
+				</div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
