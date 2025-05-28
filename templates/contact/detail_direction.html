@@ -23,10 +23,9 @@
 				<h5 class="text text-center text-primary">Nom</h5>
 				<hr>
 				<p>Nom: {{direction.user.service}} </p>
-
 			</div>
 		</div>
-		<div class="col-md">
+		<div class="col col-md">
 			<div class="card card-body">
 				<h5 class="text text-center text-primary">Total des livraisons</h5>
 				<hr>
@@ -38,7 +37,7 @@
 	<div class="container h-120">
 		<div class="row">
 			<h5 class="text text-center text-primary">Liste des matériels livrés à ce service</h5>
-			<div class="col-md">
+			<div class="col col-md">
 				<div class="card card-body">
 					<form method="get">
 							{% csrf_token %}
@@ -65,5 +64,4 @@
 			</div>
 		</div>
 	</div>
-
 {% endblock content%}
